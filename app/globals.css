@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Classic yet modern blog typography */
+body {
+  font-family: 'Merriweather', Georgia, 'Times New Roman', Times, serif;
+  background-color: #f8fafc; /* Tailwind slate-50 */
+  color: #334155; /* Tailwind slate-700 */
+}
+
+/* Override for UI elements */
+input, button, select, textarea, nav, header, footer, .sans {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Prose styles for blog content */
+.prose {
+  line-height: 1.85;
+  font-size: 1.125rem;
+  color: #334155;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 800;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.prose h1 { font-size: 2.25rem; letter-spacing: -0.02em; }
+.prose h2 { font-size: 1.75rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.3em; letter-spacing: -0.01em; }
+.prose h3 { font-size: 1.35rem; }
+
+.prose p {
+  margin-bottom: 1.5em;
+}
+
+.prose a {
+  color: #2563eb; /* blue-600 */
+  text-decoration: none;
+  border-bottom: 1px solid #93c5fd;
+  transition: all 0.2s;
+}
+
+.prose a:hover {
+  color: #1d4ed8;
+  border-bottom-color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.prose ul, .prose ol {
+  padding-left: 2em;
+  margin-bottom: 1.2em;
+}
+
+.prose li {
+  margin-bottom: 0.4em;
+}
+
+.prose blockquote {
+  border-left: 4px solid #cbd5e1;
+  padding-left: 1.5em;
+  margin-left: 0;
+  margin-right: 0;
+  color: #475569;
+  font-style: italic;
+  background: #f8fafc;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.prose code {
+  background: #f1f5f9;
+  padding: 0.2em 0.4em;
+  font-family: 'Fira Code', 'Courier New', Courier, monospace;
+  font-size: 0.85em;
+  color: #0f172a;
+  border-radius: 0.25rem;
+}
+
+.prose pre {
+  background: #0f172a;
+  color: #f8fafc;
+  border: none;
+  padding: 1.25em;
+  overflow-x: auto;
+  margin-bottom: 1.5em;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+}
+
+.prose pre code {
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: 0.9em;
+}
+
+.prose img {
+  max-width: 100%;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  margin: 2em auto;
+  display: block;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 3em 0;
+}
