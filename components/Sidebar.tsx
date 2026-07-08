@@ -22,76 +22,65 @@ export default function Sidebar({ recentPosts }: SidebarProps) {
   };
 
   return (
-    <aside className="space-y-6">
-      {/* About Me */}
-      <div className="border border-gray-100 bg-white rounded-xl shadow-sm overflow-hidden">
-        <div className="bg-gray-50/80 border-b border-gray-100 px-5 py-3">
-          <h3 className="font-bold text-gray-800 text-sm uppercase tracking-wider">About Me</h3>
-        </div>
-        <div className="p-5 text-sm text-gray-600 leading-loose">
-          <p>
-            Hi! I&apos;m a writer, developer, and occasional thinker. This is my corner of the
-            internet where I share thoughts on technology, life, gaming, and whatever
-            else catches my attention.
-          </p>
-        </div>
-      </div>
+    <aside className="space-y-5">
 
       {/* Search */}
-      <div className="border border-gray-100 bg-white rounded-xl shadow-sm overflow-hidden">
-        <div className="bg-gray-50/80 border-b border-gray-100 px-5 py-3">
-          <h3 className="font-bold text-gray-800 text-sm uppercase tracking-wider">Search</h3>
-        </div>
-        <div className="p-5">
-          <form onSubmit={handleSearch} className="flex gap-2">
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search posts..."
-              className="flex-1 border border-gray-200 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
-            />
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-md font-medium bg-blue-700 text-white text-sm hover:bg-blue-800 transition-colors shadow-sm"
-            >
-              Go
-            </button>
-          </form>
-        </div>
+      <div>
+        <form onSubmit={handleSearch} className="flex gap-2">
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search posts…"
+            className="flex-1 border border-gray-200 bg-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition-all"
+          />
+          <button
+            type="submit"
+            className="px-4 py-2 rounded-lg font-medium bg-blue-700 text-white text-sm hover:bg-blue-800 transition-colors"
+          >
+            Go
+          </button>
+        </form>
+      </div>
+
+      {/* About */}
+      <div className="bg-white border border-gray-100 rounded-xl p-5">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">About</h3>
+        <p className="text-sm text-gray-600 leading-relaxed">
+          Hi! I&apos;m a developer and writer sharing thoughts on technology, life, AI, gaming, and
+          whatever else catches my attention.
+        </p>
+        <Link href="/about" className="mt-3 inline-block text-xs font-medium text-blue-600 hover:text-blue-800 transition-colors">
+          More about me →
+        </Link>
       </div>
 
       {/* Categories */}
-      <div className="border border-gray-100 bg-white rounded-xl shadow-sm overflow-hidden">
-        <div className="bg-gray-50/80 border-b border-gray-100 px-5 py-3">
-          <h3 className="font-bold text-gray-800 text-sm uppercase tracking-wider">Categories</h3>
-        </div>
-        <ul className="divide-y divide-gray-50">
+      <div className="bg-white border border-gray-100 rounded-xl p-5">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Categories</h3>
+        <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((cat) => (
-            <li key={cat}>
-              <Link
-                href={`/categories/${encodeURIComponent(cat)}`}
-                className="block px-5 py-3 text-sm font-medium text-gray-600 hover:text-blue-700 hover:bg-blue-50/50 transition-colors"
-              >
-                {cat}
-              </Link>
-            </li>
+            <Link
+              key={cat}
+              href={`/categories/${encodeURIComponent(cat)}`}
+              className="text-xs font-medium px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 border border-gray-100 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-100 transition-colors"
+            >
+              {cat}
+            </Link>
           ))}
-        </ul>
+        </div>
       </div>
 
       {/* Recent Posts */}
       {recentPosts.length > 0 && (
-        <div className="border border-gray-100 bg-white rounded-xl shadow-sm overflow-hidden">
-          <div className="bg-gray-50/80 border-b border-gray-100 px-5 py-3">
-            <h3 className="font-bold text-gray-800 text-sm uppercase tracking-wider">Recent Posts</h3>
-          </div>
-          <ul className="divide-y divide-gray-50">
+        <div className="bg-white border border-gray-100 rounded-xl p-5">
+          <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Recent Posts</h3>
+          <ul className="space-y-3">
             {recentPosts.slice(0, 5).map((post) => (
               <li key={post.id}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="block px-5 py-3 text-sm font-medium text-gray-600 hover:text-blue-700 hover:bg-blue-50/50 transition-colors leading-relaxed"
+                  className="text-sm text-gray-700 hover:text-blue-700 transition-colors leading-snug line-clamp-2 block"
                 >
                   {post.title}
                 </Link>
